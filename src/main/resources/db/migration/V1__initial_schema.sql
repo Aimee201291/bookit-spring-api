@@ -11,6 +11,7 @@ create table permissions (
                              created_at datetime(6) not null,
                              updated_at datetime(6) not null,
                              name varchar(255),
+                             description varchar(255),
                              primary key (id)
 ) engine=InnoDB;
 
@@ -19,6 +20,7 @@ create table roles (
                        created_at datetime(6) not null,
                        updated_at datetime(6) not null,
                        name varchar(255),
+                       description varchar(255),
                        primary key (id)
 ) engine=InnoDB;
 
@@ -43,7 +45,7 @@ create table specialties (
 
 create table users (
                        id binary(16) not null,
-                       birth_date date,
+                       birthdate date,
                        created_at datetime(6) not null,
                        updated_at datetime(6) not null,
                        password varchar(100),
@@ -86,7 +88,7 @@ create table roles_permissions (
                                    primary key (permission_id, role_id)
 ) engine=InnoDB;
 
-create table user_specialty (
+create table users_specialties (
                                 specialty_id bigint not null,
                                 user_id binary(16) not null,
                                 created_at datetime(6) not null,
@@ -139,12 +141,12 @@ alter table roles_permissions
         foreign key (role_id)
             references roles (id);
 
-alter table user_specialty
+alter table users_specialties
     add constraint FK3bli8q6yxl65w1onawk4x93ua
         foreign key (specialty_id)
             references specialties (id);
 
-alter table user_specialty
+alter table users_specialties
     add constraint FKs3x4jl632dc6wqjfxmtvqry4x
         foreign key (user_id)
             references users (id);

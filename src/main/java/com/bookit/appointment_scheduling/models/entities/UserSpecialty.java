@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "user_specialty")
+@Table(name = "users_specialties")
 @Getter
 @Setter
 @NoArgsConstructor

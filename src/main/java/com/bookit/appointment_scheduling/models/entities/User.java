@@ -36,7 +36,7 @@ public class User extends BaseAudit {
     @Column(name = "last_name")
     private String lastName;
 
-    @Column(name = "birth_date", nullable = true)
+    @Column(name = "birthdate", nullable = true)
     private LocalDate birthDate;
 
     private String gender;

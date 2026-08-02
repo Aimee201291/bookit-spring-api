@@ -1,10 +1,6 @@
 package com.bookit.appointment_scheduling.models.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
-import jakarta.persistence.Id;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
+import jakarta.persistence.*;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -24,4 +20,7 @@ public class Role extends BaseAudit {
     private Long id;
 
     private String name;
+
+    @Column(nullable = true)
+    private String description;
 }
